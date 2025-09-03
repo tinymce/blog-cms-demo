@@ -1,1 +1,84 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Dark Theme */
+:root {
+  --bg: #0b1220;           /* nearly-black dark blue */
+  --surface: #0f172a;      /* deep slate blue */
+  --muted-surface: #111827;
+  --text: #e5e7eb;         /* light gray */
+  --text-muted: #c5cfde;   /* slate */
+  --border: #334155;       /* slate-600 */
+  --accent: #3b82f6;       /* blue-500 */
+  --accent-strong: #60a5fa;/* blue-400 */
+  --hover: #0b1628;        /* subtle lighter blue */
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+  margin: 0;
+}
+
+/* App shell */
+.app-shell {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+.app-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.app-header h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text); }
+.app-main { padding: 16px; max-width: 800px; margin: 0 auto; }
+
+/* Form element base dark styles (apply across components) */
+input[type="text"], input[type="date"], input[type="time"], textarea {
+  background: var(--muted-surface);
+  color: var(--text);
+  border-color: var(--border);
+  margin: 1%;
+  padding: 1%;
+  width: 50%;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .25);
+}
+
+button {
+  font: inherit;
+}
+
+/* Utility and component classes (shared) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+.card-title { margin: 0 0 12px; font-size: 24px; font-weight: 600; }
+.field { margin-bottom: 12px; }
+label { display: block; font-size: 16px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.btn { background: #1e40af; color: #fff; border: 1px solid #1d4ed8; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn:hover { background: #1d4ed8; }
+.hint { color: var(--text-muted); font-size: 12px; }
+
+/* Combo (typeahead) */
+.combo { position: relative; }
+.dropdown { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; margin: 0; list-style: none; max-height: 200px; overflow: auto; z-index: 10; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.dropdown li { padding: 8px 10px; cursor: pointer; color: var(--text); }
+.dropdown li:hover { background: var(--hover); }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}
